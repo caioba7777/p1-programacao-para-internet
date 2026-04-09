@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Início | Simulador de Custos de Viagem{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-4">
+                <h1 class="text-center mb-4 fw-bold">Simulador de Custos de Viagem</h1>
+                <p class="text-center text-muted mb-4">
+                    Informe os dados abaixo para calcular o custo da sua viagem.
+                </p>
+
+                <form method="POST" action="{{ url_for('index') }}">
+                    <div class="mb-3">
+                        <label for="distancia" class="form-label">Distância total da viagem (km)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            min="0.01"
+                            class="form-control"
+                            id="distancia"
+                            name="distancia"
+                            value="{{ distancia if distancia else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="consumo" class="form-label">Consumo médio do veículo (km/l)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            min="0.01"
+                            class="form-control"
+                            id="consumo"
+                            name="consumo"
+                            value="{{ consumo if consumo else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="preco" class="form-label">Preço do litro do combustível (R$)</label>
+                        <input
+                            type="number"
+                            step="any"
+                            min="0.01"
+                            class="form-control"
+                            id="preco"
+                            name="preco"
+                            value="{{ preco if preco else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-3">
+                            Calcular Viagem
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

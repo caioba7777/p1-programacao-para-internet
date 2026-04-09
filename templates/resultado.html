@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Resultado | Simulador de Custos de Viagem{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-4">
+                <h1 class="text-center fw-bold mb-4">Resultado da Simulação</h1>
+
+                <div class="text-center mb-4">
+                    <span class="badge bg-{{ cor }} fs-6 px-4 py-2 rounded-pill">
+                        {{ classificacao }}
+                    </span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="resultado-box">
+                            <h5>Distância</h5>
+                            <p>{{ "%.2f"|format(distancia) }} km</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="resultado-box">
+                            <h5>Consumo Médio</h5>
+                            <p>{{ "%.2f"|format(consumo) }} km/l</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="resultado-box">
+                            <h5>Preço do Combustível</h5>
+                            <p>R$ {{ "%.2f"|format(preco) }}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="resultado-box">
+                            <h5>Litros Necessários</h5>
+                            <p>{{ "%.2f"|format(litros_necessarios) }} L</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="resultado-box destaque">
+                            <h5>Custo Total</h5>
+                            <p>R$ {{ "%.2f"|format(custo_total) }}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="resultado-box destaque">
+                            <h5>Custo por Km</h5>
+                            <p>R$ {{ "%.2f"|format(custo_por_km) }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-lg rounded-3">
+                        Nova Simulação
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
